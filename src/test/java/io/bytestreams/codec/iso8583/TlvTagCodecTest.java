@@ -54,11 +54,10 @@ class TlvTagCodecTest {
   void encode_result() throws IOException {
     ByteArrayOutputStream output = new ByteArrayOutputStream();
     assertThat(codec.encode("9F02", output))
-        .satisfies(
-            r -> {
-              assertThat(r.count()).isEqualTo(1);
-              assertThat(r.bytes()).isEqualTo(2);
-            });
+        .satisfies(r -> {
+          assertThat(r.count()).isEqualTo(1);
+          assertThat(r.bytes()).isEqualTo(2);
+        });
   }
 
   @Test

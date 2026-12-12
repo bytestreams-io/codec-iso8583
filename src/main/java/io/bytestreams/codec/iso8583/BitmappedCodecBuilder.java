@@ -226,16 +226,14 @@ public class BitmappedCodecBuilder<T> {
             .filter(bit -> !isExtensionBit.test(bit))
             .filter(bit -> !registeredBits.contains(bit))
             .findFirst()
-            .ifPresent(
-                bit -> {
-                  throw new CodecException(UNREGISTERED_BIT_ERROR.formatted(bit), null);
-                });
+            .ifPresent(bit -> {
+              throw new CodecException(UNREGISTERED_BIT_ERROR.formatted(bit), null);
+            });
         bitmapSpec.get(msg).stream()
             .filter(bit -> bit > lastBit)
             .filter(bit -> !isExtensionBit.test(bit))
-            .forEach(
-                bit ->
-                    logger.atWarn().addKeyValue("bit", bit).log("unregistered bit set in bitmap"));
+            .forEach(bit ->
+                logger.atWarn().addKeyValue("bit", bit).log("unregistered bit set in bitmap"));
       };
     }
   }
