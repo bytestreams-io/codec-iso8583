@@ -103,19 +103,17 @@ class TlvLengthCodecTest {
   void encode_result() throws IOException {
     ByteArrayOutputStream output = new ByteArrayOutputStream();
     assertThat(codec.encode(0, output))
-        .satisfies(
-            r -> {
-              assertThat(r.count()).isEqualTo(1);
-              assertThat(r.bytes()).isEqualTo(1);
-            });
+        .satisfies(r -> {
+          assertThat(r.count()).isEqualTo(1);
+          assertThat(r.bytes()).isEqualTo(1);
+        });
 
     output.reset();
     assertThat(codec.encode(128, output))
-        .satisfies(
-            r -> {
-              assertThat(r.count()).isEqualTo(1);
-              assertThat(r.bytes()).isEqualTo(2);
-            });
+        .satisfies(r -> {
+          assertThat(r.count()).isEqualTo(1);
+          assertThat(r.bytes()).isEqualTo(2);
+        });
   }
 
   @Test
